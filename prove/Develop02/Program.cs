@@ -24,7 +24,8 @@ class Program
             if (decision == "1")
             {
                 //New Entry was selected
-                JournalData tempEntry = EntryInput();
+                JournalData tempEntry = new JournalData();
+                tempEntry.EntryInput();
                 Logger.LogWrite(tempEntry);
             }
             else if (decision == "2")
@@ -96,52 +97,5 @@ class Program
                 Console.WriteLine("Hmm... it seems that was not a correct input. You should type in the number associated with your choice and nothing else. Try again.");
             }
         }
-    }
-
-    static JournalData EntryInput()
-    {
-        Console.WriteLine("Please enter the title for this entry.");
-        string title = Console.ReadLine();
-        Console.WriteLine("Now you may write out your entry.");
-        string contents = Console.ReadLine();
-        JournalData newentry = new JournalData{ Date = DateTime.Now, Title = title, Contents = contents};
-        return newentry;
-    }
-}
-
-public class JournalData
-{
-    public DateTime Date { get; set; }
-    public string Title { get; set; }
-    public string Contents { get; set; }
-}
-
-public class Logger
-{
-    public static void LogWrite(JournalData data)
-    {
-        File.AppendAllText("Journallog.txt", $"{data.Date},{data.Title},{data.Contents}" + Environment.NewLine);   
-    }
-    public static List<JournalData> LogRead()
-    {
-        var lines = File.ReadAllLines("Journallog.txt");
-        List<JournalData> restoredEntries = new List<JournalData>();
-
-        foreach (var line in lines)
-        {
-            var parts = line.Split(",");
-            if (parts.Length >= 3)
-            {
-                try
-                {
-                    restoredEntries.Add(new JournalData{Date = DateTime.Parse(parts[0]), Title = parts[1], Contents = parts[2]});
-                }
-                catch
-                {
-                    Console.WriteLine("Failed to read journal entry");
-                }
-            }            
-        }
-        return restoredEntries;
     }
 }
